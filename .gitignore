@@ -1,0 +1,31 @@
+# Dependencies & Virtual Environments
+node_modules/
+frontend/node_modules/
+backend/.venv/
+__pycache__/
+*.pyc
+*.pyo
+.pytest_cache/
+
+# Build & Packaging Outputs
+dist/
+frontend/dist/
+backend/build/
+backend/dist/
+*.exe
+*.dmg
+*.AppImage
+
+# Local Runtime Data & Vault Keys
+backend/data/
+*.db
+*.db-wal
+*.db-shm
+.vault.key
+.env
+.env.local
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+*.tsbuildinfo

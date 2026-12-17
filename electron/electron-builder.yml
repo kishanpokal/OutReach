@@ -1,0 +1,45 @@
+appId: com.outreachforge.desktop
+productName: OutreachForge Desktop
+copyright: Copyright © 2026 OutreachForge
+directories:
+  output: dist
+  buildResources: electron/resources
+files:
+  - electron/main.cjs
+  - electron/preload.cjs
+  - frontend/dist/**/*
+extraResources:
+  - from: backend/dist
+    to: sidecar
+    filter:
+      - "**/*"
+win:
+  signAndEditExecutable: false
+  target:
+    - target: portable
+      arch:
+        - x64
+    - target: nsis
+      arch:
+        - x64
+  artifactName: OutreachForge-${version}-${arch}.${ext}
+portable:
+  artifactName: OutreachForge-Desktop-Portable-${version}.${ext}
+nsis:
+  artifactName: OutreachForge-Desktop-Setup-${version}.${ext}
+  oneClick: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+mac:
+  target:
+    - dmg
+  category: public.app-category.productivity
+linux:
+  target:
+    - AppImage
+  category: Office
+publish:
+  provider: github
+  owner: kishanpokal
+  repo: OutReach
